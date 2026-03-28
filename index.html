@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TCG Tracker</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f1115;
+      color: white;
+      text-align: center;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px;
+      background: purple;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>TCG Tracker</h1>
+
+  <input id="cardInput" placeholder="Enter card name"/>
+  <button onclick="addCard()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    function addCard() {
+      const input = document.getElementById("cardInput");
+      const list = document.getElementById("list");
+
+      if (!input.value) return;
+
+      const li = document.createElement("li");
+      li.textContent = input.value;
+
+      list.appendChild(li);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
